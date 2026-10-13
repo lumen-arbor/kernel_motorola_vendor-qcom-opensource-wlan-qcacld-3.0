@@ -399,6 +399,13 @@ static void wlan_dp_lb_handler(struct wlan_dp_psoc_context *dp_ctx)
 		if (!(qdf_cpumask_test_cpu(cpu, cpu_mask)))
 			continue;
 
+		if (cpu >= QDF_MAX_AVAILABLE_CPU ||
+		    num_cpus >= QDF_MAX_AVAILABLE_CPU) {
+			dp_info("cpu %d num_cpus %u curr_cpu_mask %*pbl",
+				cpu, num_cpus, qdf_cpumask_pr_args(cpu_mask));
+			continue;
+		}
+
 		cpu_load = &lb_data->cpu_load[cpu];
 		cpu_load_avg = &cpu_load_avgs[num_cpus];
 		cpu_load_avg->total_cpu_avg_load =
