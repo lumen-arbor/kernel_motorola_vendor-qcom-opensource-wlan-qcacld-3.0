@@ -2703,7 +2703,7 @@ def _define_module_for_target_variant_chipset(target, variant, chipset, wonder_e
     if target == "neo-la":
         kernel_build = select({
             "//build/kernel/kleaf:microxr_kernel_build_true": "//:target_kernel_build",
-            "//build/kernel/kleaf:socrepo_true": "//soc-repo:{}_base_kernel".format(tv),
+            "//build/qcom_build_extensions:qtisocrepo_true": "//soc-repo:{}_base_kernel".format(tv),
             "//conditions:default": "//msm-kernel:{}".format(tv),
         })
     elif target == "sa510m" or target == "sa510m.1g":
@@ -3048,7 +3048,7 @@ def define_dist(target, variant, chipsets):
         pkg_files(
             name = tv + "_dist_files",
             srcs = dataList,
-            visibility = ["//visibility:private"],
+            visibility = ["//soc-repo:__pkg__"],
             strip_prefix = strip_prefix.files_only(),
         )
 
