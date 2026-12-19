@@ -297,8 +297,6 @@ QDF_STATUS tgt_tdls_mgmt_frame_process_rx_cb(
 		qdf_mem_free(rx_mgmt_event);
 	}
 
-	qdf_nbuf_free(buf);
-
 	return status;
 }
 
@@ -336,8 +334,7 @@ QDF_STATUS tgt_tdls_mgmt_frame_rx_cb(
 	wlan_objmgr_peer_release_ref(peer, WLAN_TDLS_SB_ID);
 
 release_nbuf:
-	if (QDF_STATUS_SUCCESS != status)
-		qdf_nbuf_free(buf);
+	qdf_nbuf_free(buf);
 
 	return status;
 }
