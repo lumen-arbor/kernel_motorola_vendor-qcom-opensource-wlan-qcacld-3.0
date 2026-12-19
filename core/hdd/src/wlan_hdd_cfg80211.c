@@ -30130,6 +30130,11 @@ int wlan_hdd_cfg80211_init(struct device *dev,
 
 	wiphy->max_acl_mac_addrs = MAX_ACL_MAC_ADDRESS;
 
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0))
+	/* Let cfg80211 pass AP and P2P GO isolation changes to change_bss. */
+	wiphy->bss_param_support |= WIPHY_BSS_PARAM_AP_ISOLATE;
+#endif
+
 	wiphy->interface_modes = BIT(NL80211_IFTYPE_STATION)
 				 | BIT(NL80211_IFTYPE_P2P_CLIENT)
 				 | BIT(NL80211_IFTYPE_P2P_GO)
