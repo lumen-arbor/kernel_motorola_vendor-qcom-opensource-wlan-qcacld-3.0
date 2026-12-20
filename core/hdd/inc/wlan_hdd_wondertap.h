@@ -79,6 +79,8 @@ struct passthru_peer_tbl_entry {
  * @num_peers: number of peers in the table
  * @is_peer_create_enabled: is peer created enabled
  * @max_wt_peers_allowed: Max passthru peers allowed
+ * @ampdu_enable: A-MPDU enabled at initialization
+ * @rate_adaptation_enable: Rate adaptation enabled at initialization
  */
 struct hdd_wondertap_context {
 	struct hdd_context *hdd_ctx;
@@ -94,6 +96,8 @@ struct hdd_wondertap_context {
 	uint8_t num_peers;
 	bool is_peer_create_enabled;
 	uint8_t max_wt_peers_allowed;
+	uint8_t ampdu_enable:1;
+	uint8_t rate_adaptation_enable:1;
 };
 
 struct hdd_wondertap_peer_setup {
